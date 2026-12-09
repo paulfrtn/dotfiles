@@ -76,6 +76,9 @@ hl.workspace_rule({
 	monitor = MAIN_MONITOR,
 })
 
+local REMOVE_DELAY_MS = 2000
+local removal_timer
+local cleanup_timer
 local docked_timer
 
 hl.on("monitor.added", function(w)
@@ -83,6 +86,11 @@ hl.on("monitor.added", function(w)
 	--eDP1 as an added monitor
 	if w.name ~= EXTERNAL_MONITOR then
 		return
+	end
+	if removal_timer then
+		pcall(function()
+			removal_timer:cancel()
+		end)
 	end
 	for i = 1, 15 do
 		hl.workspace_rule({ workspace = tostring(i), monitor = EXTERNAL_MONITOR })
@@ -93,8 +101,6 @@ hl.on("monitor.added", function(w)
 		hl.dispatch(hl.dsp.focus({ workspace = "1" }))
 	end, { timeout = 300, type = "oneshot" })
 end)
-
-local cleanup_timer
 
 local function cleanup_isekai()
 	local main_windows = hl.get_workspace_windows("name:isekai")
@@ -114,11 +120,17 @@ hl.on("monitor.removed", function(w)
 		return
 	end
 
-	hl.workspace_rule({ workspace = "name:isekai", monitor = MAIN_MONITOR, persistent = false })
-	for i = 1, 15 do
-		hl.workspace_rule({ workspace = tostring(i), monitor = MAIN_MONITOR })
-	end
+	removal_timer = hl.timer(function()
+		if hl.get_monitor(EXTERNAL_MONITOR) then
+			return
+		end
 
-	cleanup_isekai()
-	cleanup_timer = hl.timer(cleanup_isekai, { timeout = 300, type = "oneshot" })
+		hl.workspace_rule({ workspace = "name:isekai", monitor = MAIN_MONITOR, persistent = false })
+		for i = 1, 15 do
+			hl.workspace_rule({ workspace = tostring(i), monitor = MAIN_MONITOR })
+		end
+
+		cleanup_isekai()
+		cleanup_timer = hl.timer(cleanup_isekai, { timeout = 300, type = "oneshot" })
+	end, { timeout = REMOVE_DELAY_MS, type = "oneshot" })
 end)
