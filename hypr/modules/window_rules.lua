@@ -65,6 +65,15 @@ hl.window_rule({
 	float = true,
 })
 
+hl.window_rule({
+	match = {
+		class = "zen",
+		initial_title = "Little Zen|Settings",
+	},
+	float = true,
+	size = { "(monitor_w*0.5)", "(monitor_h*0.7)" },
+})
+
 hl.workspace_rule({
 	workspace = "name:coding",
 	monitor = EXTERNAL_MONITOR,
