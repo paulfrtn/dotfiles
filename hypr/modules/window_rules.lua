@@ -74,6 +74,15 @@ hl.window_rule({
 	size = { "(monitor_w*0.5)", "(monitor_h*0.7)" },
 })
 
+hl.window_rule({
+	match = {
+		class = "zen",
+		initial_title = "Picture-in-Picture",
+	},
+	float = true,
+	size = { "(monitor_w*0.5)", "(monitor_h*0.5)" },
+})
+
 hl.workspace_rule({
 	workspace = "name:coding",
 	monitor = EXTERNAL_MONITOR,
