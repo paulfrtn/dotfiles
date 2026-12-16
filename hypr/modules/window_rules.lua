@@ -83,6 +83,11 @@ hl.window_rule({
 	size = { "(monitor_w*0.5)", "(monitor_h*0.5)" },
 })
 
+hl.window_rule({
+	match = { class = "virt-manager" },
+	no_shortcuts_inhibit = true,
+})
+
 hl.workspace_rule({
 	workspace = "name:coding",
 	monitor = EXTERNAL_MONITOR,
