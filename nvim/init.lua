@@ -719,8 +719,10 @@ do
   ---@type table<string, vim.lsp.Config>
   local servers = {
     clangd = {},
+    asm_lsp = {},
+    pyright = {},
+    bashls = {},
     -- gopls = {},
-    -- pyright = {},
     -- rust_analyzer = {},
     --
     -- Some languages (like typescript) have entire language plugins that can be useful:
@@ -786,6 +788,8 @@ do
   local ensure_installed = vim.tbl_keys(servers or {})
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
+    'black',
+    'isort',
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
