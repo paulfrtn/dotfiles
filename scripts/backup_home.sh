@@ -30,7 +30,7 @@ rsync -a --no-links -h --info=progress2,nonreg0 \
   --include='Documents/***' \
   --include='Downloads/***' \
   --include='Pictures/***' \
-  --include='Project/***' \
+  --include='Projects/***' \
   --include='Videos/***' \
   --include='vault/***' \
   --include='dotfiles/***' \
@@ -45,6 +45,8 @@ rsync -a --no-links -h --info=progress2,nonreg0 \
   --include='.vimrc' \
   --include='.tmux.conf' \
   --exclude='*' \
+  --delete \
+  --backup --backup-dir="$T5/backup-suppressed" \
   "$HOME/" \
   "$DEST" \
   2> "$ERRLOG" || rc=$?
