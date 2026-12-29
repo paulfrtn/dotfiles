@@ -46,7 +46,7 @@ rsync -a --no-links -h --info=progress2,nonreg0 \
   --include='.tmux.conf' \
   --exclude='*' \
   --delete \
-  --backup --backup-dir="$T5/backup-suppressed" \
+  --backup --backup-dir="$T5/backup-suppressed/$(date +%F_%H%M)" \
   "$HOME/" \
   "$DEST" \
   2> "$ERRLOG" || rc=$?
